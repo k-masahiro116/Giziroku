@@ -66,7 +66,7 @@ input[type=search] {
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose img { max-width: 100%; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 12px 0 20px; }
-.prose th, .prose td { border: 1px solid var(--line); padding: 6px 14px; text-align: left; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 6px 14px; text-align: left; min-width: 7.5em; overflow-wrap: normal; }
 .prose th { background: var(--side); }
 .prose code { background: var(--side); padding: 2px 5px; border-radius: 3px; font-size: 14px; }
 .prose pre { background: var(--side); padding: 16px; border-radius: 6px; overflow-x: auto; line-height: 1.6; overflow-wrap: normal; }

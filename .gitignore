@@ -2,3 +2,10 @@
 .env
 .env.*
 !.env.example
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock

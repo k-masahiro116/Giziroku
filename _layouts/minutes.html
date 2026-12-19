@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article>
+  <p class="crumb"><a href="{{ '/' | relative_url }}">トップ</a> / <a href="{{ '/' | relative_url }}#m-{{ page.date | date: '%Y-%m' }}">{{ page.date | date: "%Y年%-m月" }}</a></p>
+  <h1>{{ page.title | escape }}</h1>
+  <dl class="facts">
+    <div><dt>日付</dt><dd>{% include date.html date=page.date %}</dd></div>
+    {%- if page.time %}<div><dt>時間</dt><dd>{{ page.time | escape }}</dd></div>{% endif %}
+    {%- if page.place %}<div><dt>場所</dt><dd>{{ page.place | escape }}</dd></div>{% endif %}
+    {%- if page.attendees %}<div><dt>出席者</dt><dd>{{ page.attendees | join: "、" | escape }}</dd></div>{% endif %}
+  </dl>
+  <div class="prose">
+{{ content }}
+  </div>
+</article>
+<nav class="pager" aria-label="前後の議事録">
+  {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>前回</span>{{ page.previous.title | escape }}</a>{% endif %}
+  {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>次回</span>{{ page.next.title | escape }}</a>{% endif %}
+</nav>

@@ -1,0 +1,3 @@
+{%- assign wdays = "日,月,火,水,木,金,土" | split: "," -%}
+{%- assign w = include.date | date: "%w" | plus: 0 -%}
+<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{{ include.date | date: "%Y年%-m月%-d日" }}({{ wdays[w] }})</time>

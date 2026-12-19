@@ -1,0 +1,15 @@
+title: 議事録Wiki
+description: 会議の記録を日付ごとにまとめています。
+lang: ja
+url: https://k-masahiro116.github.io
+baseurl: /Giziroku
+timezone: Asia/Tokyo
+# 当日や先の日付の議事録も表示する
+future: true
+permalink: /minutes/:year/:month/:day/:title/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: minutes }
+  - scope: { path: "", type: pages }
+    values: { layout: default }
+exclude: [README.md, templates, Gemfile, Gemfile.lock, vendor]

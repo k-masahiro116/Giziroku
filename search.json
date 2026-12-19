@@ -1,0 +1,9 @@
+---
+layout: null
+---
+[
+{%- for p in site.posts %}
+{%- capture text %}{{ p.title }} {{ p.date | date: "%Y年%-m月%-d日 %Y-%m-%d" }} {{ p.summary }} {{ p.attendees | join: " " }} {{ p.content | strip_html }}{% endcapture %}
+{"url": {{ p.url | relative_url | jsonify }}, "text": {{ text | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

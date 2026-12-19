@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <nav aria-label="メイン">
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>トップ</a>
+    <a href="{{ '/guide/' | relative_url }}"{% if page.url == '/guide/' %} aria-current="page"{% endif %}>書き方</a>
+  </nav>
+</header>
+<div class="shell">
+  <main id="main">
+{{ content }}
+  </main>
+  <aside aria-label="月別の議事録">
+    <h2>月別</h2>
+    {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+    <ul>
+      {%- for m in months %}
+      <li><a href="{{ '/' | relative_url }}#m-{{ m.name }}">{{ m.items.first.date | date: "%Y年%-m月" }}</a> <span class="count">{{ m.items.size }}件</span></li>
+      {%- else %}
+      <li>まだありません</li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</div>
+</body>
+</html>

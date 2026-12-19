@@ -16,9 +16,11 @@ mermaid.initialize({
     sectionBkgColor: css("--side"), sectionBkgColor2: css("--side"), altSectionBkgColor: css("--bg"), gridColor: css("--line"),
     taskBkgColor: bar, taskBorderColor: bar, taskTextColor: css("--ink"), taskTextDarkColor: css("--ink"),
     taskTextLightColor: css("--ink"), taskTextOutsideColor: css("--ink"),
+    clusterBkg: css("--bg"), clusterBorder: css("--line"), edgeLabelBackground: css("--bg"),
     critBkgColor: barStrong, critBorderColor: barStrong,
   },
   fontFamily: getComputedStyle(document.body).fontFamily,
+  flowchart: { useMaxWidth: false, nodeSpacing: 24, rankSpacing: 45, wrappingWidth: 240 },
   gantt: { useWidth: 800, useMaxWidth: false, barHeight: 26, barGap: 8, fontSize: 13, sectionFontSize: 13, leftPadding: 90, topPadding: 44 },
 });
 

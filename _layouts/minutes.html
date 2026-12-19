@@ -18,3 +18,6 @@ layout: default
   {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>前回</span>{{ page.previous.title | escape }}</a>{% endif %}
   {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>次回</span>{{ page.next.title | escape }}</a>{% endif %}
 </nav>
+{%- if content contains "language-mermaid" %}
+<script type="module" src="{{ '/assets/mermaid.js' | relative_url }}"></script>
+{%- endif %}

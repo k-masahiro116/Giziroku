@@ -128,10 +128,9 @@ flowchart TB
   timer[EventBridge<br>Scheduler<br>定期実行] -.-> job[ECS on Fargate<br>データの取り直し]
   source[公的機関の<br>公開データ] --> job
   job --> db
-  job -.-> s3[(Amazon S3<br>元ファイルの保管)]
   job -.-> sns[Amazon SNS<br>失敗の通知]
   classDef option stroke-dasharray: 5 4
-  class api,timer,s3,sns option
+  class api,timer,sns option
 ```
 
 実線は最小構成、点線(枠と矢印)は追加を検討する部分です。画面とデータベースのつなぎ方は決まっていません。

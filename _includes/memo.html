@@ -1,0 +1,29 @@
+<button id="memo-open" class="memo-open" type="button" aria-expanded="false" aria-controls="memo" hidden>会議メモを書く</button>
+<section id="memo" class="memo" aria-labelledby="memo-title" hidden
+  data-key="memo:{{ page.url }}" data-date="{{ page.date | date: '%Y-%m-%d' }}" data-meeting="{{ page.title | escape }}">
+  <div class="memo-head">
+    <h2 id="memo-title">会議メモ</h2>
+    <button id="memo-close" type="button">閉じる</button>
+  </div>
+  <p class="memo-note">入力はこのブラウザにだけ保存され、公開されません。会議が終わったら書き出してください。</p>
+  <form id="memo-form" autocomplete="off">
+    {%- for group in page.memo %}
+    <fieldset>
+      <legend>{{ group.group | escape }}</legend>
+      {%- for field in group.fields %}
+      {%- assign label = field.label | default: field %}
+      <label>{{ label | escape }}
+        <textarea rows="{{ field.rows | default: 2 }}" name="{{ group.group | escape }}: {{ label | escape }}"{% if field.hint %} placeholder="{{ field.hint | escape }}"{% endif %}></textarea>
+      </label>
+      {%- endfor %}
+    </fieldset>
+    {%- endfor %}
+  </form>
+  <div class="memo-foot">
+    <p id="memo-status" role="status"></p>
+    <button id="memo-copy" class="primary" type="button">テキストをコピー</button>
+    <button id="memo-save" class="primary" type="button">ファイルに保存</button>
+    <button id="memo-clear" type="button">全部消す</button>
+  </div>
+</section>
+<script src="{{ '/assets/memo.js' | relative_url }}" defer></script>

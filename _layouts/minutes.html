@@ -21,3 +21,6 @@ layout: default
 {%- if content contains "language-mermaid" %}
 <script type="module" src="{{ '/assets/mermaid.js' | relative_url }}"></script>
 {%- endif %}
+{%- if page.memo %}
+{% include memo.html %}
+{%- endif %}

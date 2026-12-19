@@ -3,6 +3,24 @@ title: 進捗報告と方針修正の説明(会議前の資料)
 summary: 12月27日までの日程計画と照らし合わせて進捗を確認し、マネジメント側の方針修正を説明する会議の資料です。決定事項は会議の後に追記します。
 time: "16:00〜"
 attendees: [k-masahiro116(進行), yk2b0yuka-blip, Maci-as, kentakodama99, tmzwx4a-hub]
+memo:
+  - group: 進捗の確認
+    fields: [要件の確定, デザインのルール決め, バックエンドの要件定義, 説明資料の骨格]
+  - group: 方針の修正
+    fields: [理由]
+  - group: 話し合いの結論
+    fields:
+      - 公開した後の更新の手間を、どう抑えるか
+      - 長期の運用をどう説明するか
+      - 12月27日までにそろえる項目と範囲
+      - 画面の実装と担当を見直すか
+  - group: まとめ
+    fields:
+      - { label: 決定事項, rows: 4, hint: 1行に1つ }
+      - { label: 宿題, rows: 4, hint: 担当 / 内容 / 期限(1行に1つ) }
+      - { label: 日程の変更, hint: 作業 / 開始日 / 終了日(1行に1つ) }
+      - { label: 次回の日時 }
+      - { label: 自由メモ, rows: 6 }
 ---
 
 <div class="notice" markdown="1">

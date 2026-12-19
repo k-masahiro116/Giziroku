@@ -104,6 +104,12 @@ input[type=search] {
 .memo label { display: block; margin-top: 10px; font-size: 14px; }
 .memo textarea { display: block; width: 100%; margin-top: 2px; padding: 6px 10px; font: inherit; font-size: 16px; line-height: 1.6; color: inherit; background: var(--bg); border: 1px solid var(--sub); border-radius: 6px; resize: vertical; field-sizing: content; }
 .memo textarea::placeholder { color: var(--sub); opacity: 1; }
+.vote { margin-top: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.vote p { margin: 0; font-size: 14px; }
+.vote-q { font-weight: 700; }
+.memo .vote-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.memo select { font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--sub); border-radius: 6px; padding: 3px 8px; }
+.vote .vote-sum { margin-top: 8px; font-variant-numeric: tabular-nums; }
 .memo-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 14px; }
 .memo-foot p { flex-basis: 100%; margin: 0; min-height: 1.8em; font-size: 13px; color: var(--sub); }
 @media (min-width: 761px) {

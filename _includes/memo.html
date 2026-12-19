@@ -10,10 +10,27 @@
     {%- for group in page.memo %}
     <fieldset>
       <legend>{{ group.group | escape }}</legend>
+      {%- for question in group.votes %}
+      <div class="vote" data-block="{{ group.group | escape }}: {{ question | escape }}">
+        <p class="vote-q">{{ question | escape }}</p>
+        {%- for person in page.attendees %}
+        {%- assign id = person | remove: "(進行)" %}
+        <label class="vote-row"><span>{{ id | escape }}</span>
+          <select name="{{ group.group | escape }}: {{ question | escape }}: {{ id | escape }}" data-person="{{ id | escape }}">
+            <option value="">未回答</option><option>YES</option><option>NO</option>
+          </select>
+        </label>
+        {%- endfor %}
+        <p class="vote-sum"></p>
+        <label>NOの理由と改善案
+          <textarea rows="2" name="{{ group.group | escape }}: {{ question | escape }}: 理由"></textarea>
+        </label>
+      </div>
+      {%- endfor %}
       {%- for field in group.fields %}
       {%- assign label = field.label | default: field %}
       <label>{{ label | escape }}
-        <textarea rows="{{ field.rows | default: 2 }}" name="{{ group.group | escape }}: {{ label | escape }}"{% if field.hint %} placeholder="{{ field.hint | escape }}"{% endif %}></textarea>
+        <textarea rows="{{ field.rows | default: 2 }}" name="{{ group.group | escape }}: {{ label | escape }}" data-block="{{ group.group | escape }}: {{ label | escape }}"{% if field.was %} data-was="{{ group.group | escape }}: {{ field.was | escape }}"{% endif %}{% if field.hint %} placeholder="{{ field.hint | escape }}"{% endif %}></textarea>
       </label>
       {%- endfor %}
     </fieldset>
